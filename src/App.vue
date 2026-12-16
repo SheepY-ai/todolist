@@ -18,12 +18,19 @@ function addTodo(text) {
   if (!text.trim()) return
   todos.value.push({ id: nextId++, text: text.trim() })
 }
+
+function deleteTodo(id) {
+  const index = todos.value.findIndex(t => t.id === id)
+  if (index !== -1) {
+    todos.value.splice(index, 1)
+  }
+}
 </script>
 
 <template>
   <div class="app">
     <TodoHeader />
     <TodoInput @add="addTodo" />
-    <TodoList :todos="todos" :total="total" />
+    <TodoList :todos="todos" :total="total" @delete="deleteTodo" />
   </div>
 </template>

@@ -5,6 +5,7 @@
   --card-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
   --primary: #667eea;
   --primary-2: #764ba2;
+  --danger: #ff6b6b;
   --text: #2c2c2c;
   --text-sub: #8e8e93;
   --border: #f0f0f2;
@@ -196,7 +197,7 @@ body::after {
   display: flex;
   align-items: center;
   border-bottom: 1px solid var(--border);
-  transition: background 0.2s, transform 0.2s;
+  transition: background 0.2s;
   animation: itemIn 0.4s ease both;
 }
 
@@ -206,6 +207,11 @@ body::after {
 
 .todo-item:hover {
   background: rgba(102, 126, 234, 0.04);
+}
+
+.todo-item:hover .delete-btn {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .todo-item .index {
@@ -225,8 +231,36 @@ body::after {
 }
 
 .todo-item .text {
+  flex: 1;
   font-weight: 500;
   letter-spacing: 0.3px;
+}
+
+.todo-item .delete-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 13px;
+  color: var(--danger);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.2s, transform 0.2s, background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.todo-item .delete-btn:hover {
+  background: rgba(255, 107, 107, 0.12);
+  transform: scale(1.1);
+}
+
+.todo-item .delete-btn:active {
+  transform: scale(0.9);
 }
 
 @keyframes fadeDown {
